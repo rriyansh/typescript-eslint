@@ -23,6 +23,17 @@ str += '';
     "~~'2';",
     '~~1.1;',
     '~~-1.1;',
+    '~~2147483648;',
+    '~~-2147483649;',
+    '~~-0;',
+    `
+const uint32Max = 0xffffffff;
+~~uint32Max;
+    `,
+    `
+declare const signedOrUnsigned: 1 | 0xffffffff;
+~~signedOrUnsigned;
+    `,
     '~~(1.5 + 2.3);',
     '~~(1 / 3);',
     'Boolean(0);',

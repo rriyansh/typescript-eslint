@@ -372,9 +372,9 @@ export default createRule<Options, MessageIds>({
 
         if (
           tsutils.unionConstituents(type).every(t => {
+            // TypeScript represents both +0 and -0 as the literal type 0.
             return (
-              isTypeFlagSet(t, ts.TypeFlags.NumberLiteral) &&
-              Number.isInteger((t as ts.NumberLiteralType).value)
+              t.isNumberLiteral() && t.value !== 0 && (t.value | 0) === t.value
             );
           })
         ) {
