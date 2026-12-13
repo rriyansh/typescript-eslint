@@ -26,6 +26,17 @@
 </p>
 <!-- markdownlint-enable MD033 -->
 
+## Quickstart & Run Commands
+
+Use Node.js 24 and Corepack. Corepack selects the pnpm version pinned in package.json. The existing root start script serves the docs at http://localhost:3000; the lint packages are libraries, not another server.
+
+```bash
+git clone https://github.com/rriyansh/typescript-eslint.git
+cd typescript-eslint
+corepack pnpm install --frozen-lockfile
+corepack pnpm run start
+```
+
 ## Code Contributors
 
 This project exists thanks to the awesome people who contribute code and documentation:
