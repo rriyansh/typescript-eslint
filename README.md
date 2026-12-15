@@ -53,6 +53,17 @@ In addition to submitting code and documentation updates, you can help us sustai
   <img src="https://www.netlify.com/img/global/badges/netlify-light.svg" alt="Deploys by Netlify" />
 </a>
 
+## Reviewing a lint rule in this fork
+
+For changes under `packages/eslint-plugin/src/rules`, start with the plugin suite rather than running every workspace test. Use the root `package.json` to select the Node and pnpm versions before installing from the lockfile.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm exec nx test eslint-plugin
+```
+
+The corresponding fixtures live in `packages/eslint-plugin/tests/rules`. For a type-aware regression, keep the TypeScript version and parser options in the reproduction: the plugin's Vitest config handles some tests differently on TypeScript 4.8. The plugin target is a focused check, not a replacement for the root `pnpm test` suite. See the [upstream local development guide](https://typescript-eslint.io/contributing/local-development/) for workspace setup and broader verification.
+
 ## License
 
 typescript-eslint inherits is licensed under a permissive MIT license.
